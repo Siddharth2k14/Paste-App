@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
 import { addToPastes, updatePastes } from "../redux/pasteSlice";
 import { useSearchParams } from "react-router-dom";
+import MarkdownEditor from "./MarkdownEditor";
 
 const Home = () => {
   const [value, setValue] = useState("");
@@ -58,26 +59,24 @@ const Home = () => {
   return (
     <div className="w-full h-full py-10 max-w-[1200px] mx-auto px-5 lg:px-0">
       <div className="flex flex-col gap-y-5 items-start">
-        <div className="w-full flex flex-row gap-x-4 justify-between items-center">
+        <div className="w-full flex flex-col gap-3 sm:flex-row sm:items-center">
           <input
             type="text"
             placeholder="Title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             // Dynamic width based on whether pasteId is present
-            className={`${
-              pasteId ? "w-[80%]" : "w-[85%]"
-            } text-black border border-input rounded-md p-2`}
+            className="min-w-0 flex-1 rounded-md border border-slate-300 bg-white p-2 text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           />
           <button
-            className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700"
+            className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700"
             onClick={createPaste}
           >
             {pasteId ? "Update Paste" : "Create My Paste"}
           </button>
 
         {pasteId &&  <button
-            className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700"
+            className="rounded-lg bg-blue-700 px-4 py-2.5 text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
             onClick={resetPaste}
           >
             <PlusCircle size={20} />
@@ -85,10 +84,10 @@ const Home = () => {
         </div>
 
         <div
-          className={`w-full flex flex-col items-start relative rounded bg-opacity-10 border border-[rgba(128,121,121,0.3)] backdrop-blur-2xl`}
+          className="w-full flex flex-col items-start relative overflow-hidden rounded-lg border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900"
         >
           <div
-            className={`w-full rounded-t flex items-center justify-between gap-x-4 px-4 py-2 border-b border-[rgba(128,121,121,0.3)]`}
+            className="w-full rounded-t flex items-center justify-between gap-x-4 px-4 py-2 border-b border-slate-300 dark:border-slate-700"
           >
             <div className="w-full flex gap-x-[6px] items-center select-none group">
               <div className="w-[13px] h-[13px] rounded-full flex items-center justify-center p-[1px] overflow-hidden bg-[rgb(255,95,87)]" />
@@ -105,7 +104,7 @@ const Home = () => {
             >
               {/*Copy  button */}
               <button
-                className={`flex justify-center items-center  transition-all duration-300 ease-in-out group`}
+                className="flex justify-center items-center text-slate-600 transition-all duration-300 ease-in-out group dark:text-slate-300"
                 onClick={() => {
                   navigator.clipboard.writeText(value);
                   toast.success("Copied to Clipboard", {
@@ -118,17 +117,7 @@ const Home = () => {
             </div>
           </div>
 
-          {/* TextArea */}
-          <textarea
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            placeholder="Write Your Content Here...."
-            className="w-full p-3  focus-visible:ring-0"
-            style={{
-              caretColor: "#000",
-            }}
-            rows={20}
-          />
+          <MarkdownEditor value={value} onChange={setValue} />
         </div>
       </div>
     </div>

@@ -10,21 +10,21 @@ const router = createBrowserRouter(
     {
       path:"/",
       element:
-      <div className="w-full h-full flex flex-col">
+      <div className="w-full min-h-screen flex flex-col">
         <Navbar/>
         <Home/>
       </div>
     },
     {
       path:"/pastes",
-      element: <div className="w-full h-full flex flex-col">
+      element: <div className="w-full min-h-screen flex flex-col">
       <Navbar/>
       <Paste/>
     </div>
     },
     {
       path:"/pastes/:id",
-      element: <div className="w-full h-full flex flex-col">
+      element: <div className="w-full min-h-screen flex flex-col">
       <Navbar/>
       <ViewPaste/>
     </div>,
